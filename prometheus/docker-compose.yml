@@ -1,0 +1,10 @@
+services:
+  prometheus:
+    image: prom/prometheus:v2.51.0   # <-- change version here if needed
+    container_name: prometheus
+    restart: unless-stopped
+    ports:
+      - "9001:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    mem_limit: 1g

@@ -1,0 +1,29 @@
+services:
+  openproject:
+    image: openproject/openproject:16
+    container_name: openproject
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      OPENPROJECT_HOST__NAME: "openproject.lan"
+      OPENPROJECT_RAILS__ENV: "production"
+      SECRET_KEY_BASE: "secret"
+      OPENPROJECT_HTTPS: "false"
+      RAILS_ENV: "production"
+      RAILS_LOG_TO_STDOUT: "1"
+      RAILS_SERVE_STATIC_FILES: "1"
+      OPENPROJECT_EDITION: "standard"
+      OPENPROJECT_INSTALLATION__TYPE: "docker"
+      OPENPROJECT_ATTACHMENTS__STORAGE__PATH: "/var/openproject/assets/files"
+      OPENPROJECT_RAILS__CACHE__STORE: "memcache"
+      OPENPROJECT_ANGULAR_UGLIFY: "true"
+    volumes:
+      - /srv/openproject/pgdata:/var/openproject/pgdata
+      - /srv/openproject/assets:/var/openproject/assets
+    mem_limit: 8g
+    mem_reservation: 6g
+
+volumes:
+  openproject-data:
+  openproject-assets:

@@ -1,0 +1,19 @@
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:18.5.1-ce.0
+    container_name: gitlab
+    restart: always
+    hostname: "gitlab.local"
+    ports:
+      - "127.0.0.1:180:80"
+      - "127.0.0.1:1443:443"
+      - "2222:22"
+      - "127.0.0.1:5050:5050"
+    volumes:
+      - /srv/gitlab/config:/etc/gitlab
+      - /srv/gitlab/logs:/var/log/gitlab
+      - /srv/gitlab/data:/var/opt/gitlab
+    mem_limit: 10g
+    mem_reservation: 8g
+    extra_hosts:
+      - "openproject.rb.local:<HOST_IP_ADDRESS>"

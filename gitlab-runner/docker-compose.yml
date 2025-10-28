@@ -1,0 +1,13 @@
+services:
+  gitlab-runner:
+    image: gitlab/gitlab-runner:alpine3.21-bda84871
+    container_name: gitlab-runner
+    restart: always
+    privileged: true
+    volumes:
+      - /srv/gitlab-runner/config:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock
+    mem_limit: 1g
+    mem_reservation: 512m
+    extra_hosts:
+      - "gitlab.local:<HOST_IP_ADDRESS>"
